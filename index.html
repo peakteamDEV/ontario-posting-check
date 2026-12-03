@@ -1,0 +1,487 @@
+<!DOCTYPE html>
+<html lang="en-CA">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Ontario Job Posting Checker (2026 Rules) — Free, Private</title>
+<meta name="description" content="Free checker for Ontario's 2026 job posting rules: pay range ($50k cap), existing-vacancy statement, AI disclosure, and the Canadian-experience ban. Runs in your browser — nothing is uploaded.">
+<style>
+  :root{
+    --ink:#14212b; --muted:#5b6b78; --line:#dfe5ea; --bg:#f6f8fa; --card:#ffffff;
+    --brand:#0f5c8a; --brand-ink:#0b4467; --pass:#1d7a46; --pass-bg:#e8f5ee;
+    --fail:#b42318; --fail-bg:#fdecea; --warn:#9a6700; --warn-bg:#fff6e0; --na:#5b6b78; --na-bg:#eef1f4;
+  }
+  *{box-sizing:border-box}
+  body{margin:0;font:16px/1.55 -apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;color:var(--ink);background:var(--bg)}
+  a{color:var(--brand)}
+  .wrap{max-width:960px;margin:0 auto;padding:0 20px}
+  header.top{background:#fff;border-bottom:1px solid var(--line)}
+  header.top .wrap{display:flex;align-items:center;justify-content:space-between;height:60px}
+  .logo{font-weight:700;letter-spacing:-.01em;display:flex;align-items:center;gap:8px}
+  .logo .mark{width:26px;height:26px;border-radius:6px;background:var(--brand);color:#fff;display:grid;place-items:center;font-size:14px}
+  .badge{font-size:12px;color:var(--muted);border:1px solid var(--line);border-radius:999px;padding:3px 10px;background:#fff}
+  .hero{padding:44px 0 20px}
+  .hero h1{font-size:clamp(28px,4vw,40px);line-height:1.15;margin:0 0 12px;letter-spacing:-.02em}
+  .hero p{color:var(--muted);font-size:18px;margin:0;max-width:680px}
+  .privacy{display:inline-flex;gap:8px;align-items:center;margin-top:16px;font-size:14px;color:var(--pass);background:var(--pass-bg);padding:6px 12px;border-radius:8px}
+  .card{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:24px;margin:20px 0}
+  label.lbl{font-weight:600;display:block;margin-bottom:8px}
+  textarea{width:100%;min-height:220px;border:1px solid var(--line);border-radius:10px;padding:14px;font:inherit;resize:vertical;background:#fbfcfd}
+  textarea:focus,input:focus,select:focus{outline:2px solid var(--brand);outline-offset:1px}
+  .qs{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:14px;margin:18px 0}
+  .q{font-size:14px}
+  .q span{display:block;font-weight:600;margin-bottom:6px}
+  select,input[type=date],input[type=email]{width:100%;padding:10px;border:1px solid var(--line);border-radius:8px;font:inherit;background:#fff}
+  .row{display:flex;gap:12px;flex-wrap:wrap;align-items:center}
+  button{font:inherit;font-weight:600;border:0;border-radius:10px;padding:12px 20px;cursor:pointer}
+  .primary{background:var(--brand);color:#fff}
+  .primary:hover{background:var(--brand-ink)}
+  .ghost{background:transparent;color:var(--brand);border:1px solid var(--line)}
+  .hint{font-size:13px;color:var(--muted)}
+  #results{display:none}
+  .score{display:flex;align-items:center;gap:16px;margin-bottom:8px}
+  .ring{width:64px;height:64px;border-radius:50%;display:grid;place-items:center;font-weight:700;font-size:18px}
+  .check{border:1px solid var(--line);border-radius:10px;padding:14px 16px;margin:10px 0;display:grid;grid-template-columns:88px 1fr;gap:12px}
+  .pill{font-size:12px;font-weight:700;text-transform:uppercase;letter-spacing:.04em;border-radius:6px;padding:4px 8px;text-align:center;height:fit-content}
+  .pill.pass{color:var(--pass);background:var(--pass-bg)} .pill.fail{color:var(--fail);background:var(--fail-bg)}
+  .pill.warn{color:var(--warn);background:var(--warn-bg)} .pill.na{color:var(--na);background:var(--na-bg)}
+  .check h3{margin:0 0 4px;font-size:16px}
+  .check p{margin:0;color:var(--muted);font-size:14px}
+  .fix{margin-top:8px;font-size:14px;background:var(--bg);border-left:3px solid var(--brand);padding:8px 10px;border-radius:4px;display:flex;justify-content:space-between;gap:10px;align-items:flex-start}
+  .fix button{padding:4px 10px;font-size:12px}
+  .notapply{background:var(--na-bg);border-radius:10px;padding:14px;margin-bottom:10px}
+  h2{font-size:24px;letter-spacing:-.01em;margin:0 0 12px}
+  .rules{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:14px}
+  .rule{background:#fff;border:1px solid var(--line);border-radius:12px;padding:16px}
+  .rule b{display:block;margin-bottom:4px}
+  .rule p{margin:0;color:var(--muted);font-size:14px}
+  .dl{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:14px;align-items:end}
+  .out{margin-top:14px;font-size:15px}
+  .cta{background:linear-gradient(135deg,#0f5c8a,#13456a);color:#fff;border-radius:14px;padding:28px;margin:28px 0}
+  .cta h2{color:#fff}
+  .cta p{color:#d7e6f0;margin:0 0 16px}
+  .cta ul{margin:0 0 18px;padding-left:20px;color:#e9f2f8}
+  .cta .row input{flex:1;min-width:220px;border:0}
+  .cta button{background:#fff;color:var(--brand-ink)}
+  details{background:#fff;border:1px solid var(--line);border-radius:10px;padding:14px 16px;margin:10px 0}
+  summary{font-weight:600;cursor:pointer}
+  details p{color:var(--muted);margin:10px 0 0}
+  footer{color:var(--muted);font-size:13px;padding:30px 0 50px;border-top:1px solid var(--line);margin-top:30px}
+  @media(max-width:560px){.check{grid-template-columns:1fr}}
+</style>
+</head>
+<body>
+<header class="top"><div class="wrap">
+  <div class="logo"><div class="mark">✓</div>Ontario Posting Check</div>
+  <div class="badge">Updated for Jan 1, 2026 rules</div>
+</div></header>
+
+<main class="wrap">
+  <section class="hero">
+    <h1>Is your job posting compliant with Ontario's 2026 rules?</h1>
+    <p>Paste a posting and get an instant check against the new Employment Standards Act requirements — pay range, vacancy statement, AI disclosure, and the Canadian-experience ban — with ready-to-paste fixes.</p>
+    <div class="privacy">🔒 Runs entirely in your browser. Your posting is never uploaded or stored.</div>
+    <p style="margin-top:14px;font-size:15px"><a href="study.html"><b>New study:</b> 3 in 4 Ontario job postings miss the 2026 rules →</a></p>
+  </section>
+
+  <section class="card" id="checker">
+    <label class="lbl" for="posting">Paste your job posting</label>
+    <textarea id="posting" placeholder="e.g. Marketing Coordinator — Toronto. Compensation: $62,000 – $78,000 per year. This posting is for an existing vacancy..."></textarea>
+    <div class="qs">
+      <label class="q"><span>More than 25 employees in Ontario?</span>
+        <select id="over25"><option value="yes">Yes</option><option value="no">No (25 or fewer)</option><option value="unsure">Not sure</option></select></label>
+      <label class="q"><span>Is the work in Ontario?</span>
+        <select id="ontario"><option value="yes">Yes</option><option value="no">No</option></select></label>
+      <label class="q"><span>Who can apply?</span>
+        <select id="audience"><option value="public">The public</option><option value="internal">Current employees only</option></select></label>
+      <label class="q"><span>Do you use AI to screen, assess or select applicants?</span>
+        <select id="usesAI"><option value="unsure">Not sure</option><option value="yes">Yes</option><option value="no">No</option></select></label>
+    </div>
+    <div class="row">
+      <button class="primary" id="run">Check posting</button>
+      <button class="ghost" id="sample">Try a sample</button>
+      <span class="hint">Not legal advice. Based on O. Reg. 476/24 and the Working for Workers Acts.</span>
+    </div>
+  </section>
+
+  <section class="card" id="results" aria-live="polite"></section>
+
+  <section class="card" id="deadlines">
+    <h2>Hiring deadline calculator</h2>
+    <p class="hint" style="margin-top:-6px">Interviewed applicants must hear whether a hiring decision was made within 45 days of their last interview. Postings, application forms and those notices must be kept for 3 years.</p>
+    <div class="dl">
+      <label class="q"><span>Applicant's last interview</span><input type="date" id="lastInterview"></label>
+      <label class="q"><span>Date posting was taken down</span><input type="date" id="removed"></label>
+      <label class="q"><span>Date you sent the decision notice</span><input type="date" id="noticeSent"></label>
+    </div>
+    <div class="out" id="dlOut"><span class="hint">Enter any date to see your deadlines.</span></div>
+  </section>
+
+  <section class="cta" id="waitlist">
+    <h2>Hiring often? Stop tracking this in spreadsheets.</h2>
+    <p>We're building a hiring log for Ontario employers that does the compliance work for you:</p>
+    <ul>
+      <li>Checks every posting before it goes live</li>
+      <li>Reminds you before each 45-day applicant notice is due</li>
+      <li>Keeps a 3-year archive of postings and notices, ready for an inspection</li>
+    </ul>
+    <form class="row" id="wlForm" action="WAITLIST_URL" method="get" target="_blank">
+      <input type="email" name="email" placeholder="you@company.ca" required aria-label="Work email">
+      <button type="submit">Join the early-access list</button>
+    </form>
+    <p class="hint" style="color:#cfe0ec;margin-top:10px">Early-access members get founding pricing. No spam.</p>
+  </section>
+
+  <section>
+    <h2>Ontario's job posting rules, in plain English</h2>
+    <div class="rules">
+      <div class="rule"><b>1. Show the pay</b><p>Publicly advertised postings must include expected compensation or a range. The range can't be wider than $50,000 a year. Jobs paying over $200,000 a year are exempt.</p></div>
+      <div class="rule"><b>2. Say if the job is real</b><p>State whether the posting is for an existing vacancy or to build a pool of candidates for future roles.</p></div>
+      <div class="rule"><b>3. Disclose AI screening</b><p>If artificial intelligence is used to screen, assess or select applicants, the posting must say so. Ontario defines AI broadly — many ATS tools count.</p></div>
+      <div class="rule"><b>4. No "Canadian experience"</b><p>Postings can't require Canadian experience or an equivalent.</p></div>
+      <div class="rule"><b>5. Tell interviewees the outcome</b><p>Within 45 days of an applicant's last interview, tell them whether a hiring decision has been made — in person, in writing, or electronically.</p></div>
+      <div class="rule"><b>6. Keep records for 3 years</b><p>Keep each posting and application form for 3 years after it comes down, and each decision notice for 3 years after it's sent.</p></div>
+    </div>
+  </section>
+
+  <section style="margin-top:28px">
+    <h2>FAQ</h2>
+    <details><summary>Who do these rules apply to?</summary><p>Employers with more than 25 employees in Ontario on the day a job is publicly advertised. They don't apply to general "help wanted" signs or recruitment campaigns that don't advertise a specific role, postings open only to current employees, or work performed outside Ontario.</p></details>
+    <details><summary>When did the rules start?</summary><p>January 1, 2026, under the Working for Workers Four and Five Acts and Ontario Regulation 476/24.</p></details>
+    <details><summary>Can I post a single salary instead of a range?</summary><p>The rules require "expected compensation or range of compensation," so a single expected figure is generally understood to work. Check with your employment lawyer for your situation.</p></details>
+    <details><summary>How does the $50,000 cap work for hourly jobs?</summary><p>The regulation states the cap in annual terms. This tool converts hourly ranges assuming full-time hours (2,080 a year) and flags wide ranges as a risk to review rather than a definite violation.</p></details>
+    <details><summary>Does my applicant tracking system count as AI?</summary><p>Possibly. Ontario uses a broad definition of artificial intelligence. If your ATS ranks, scores, filters or recommends candidates automatically, ask your vendor and consider disclosing.</p></details>
+    <details><summary>Is my posting stored?</summary><p>No. The checker runs in your browser. Nothing you paste is sent to a server.</p></details>
+  </section>
+
+  <footer>
+    Ontario Posting Check is an independent tool and is not affiliated with the Government of Ontario. This tool provides general information, not legal advice. Rules summarized from the Employment Standards Act, 2000 as amended and O. Reg. 476/24, effective January 1, 2026.
+  </footer>
+</main>
+
+<script>
+/*
+ * Ontario job posting checker — rules engine.
+ * Rules: Employment Standards Act, 2000 as amended by Working for Workers Four & Five Acts, 2024; O. Reg. 476/24.
+ * In force January 1, 2026. Runs entirely client-side; nothing is sent anywhere.
+ * Not legal advice.
+ */
+(function (root) {
+  'use strict';
+
+  var HOURS_PER_YEAR = 2080; // 40 h x 52 wk, used only to compare hourly ranges to the annual $50k cap
+  var MAX_SPREAD = 50000;
+  var EXEMPT_ABOVE = 200000;
+
+  function parseAmount(numStr, kSuffix) {
+    var n = parseFloat(String(numStr).replace(/[, ]/g, ''));
+    if (isNaN(n)) return null;
+    if (kSuffix) n *= 1000;
+    return n;
+  }
+
+  function detectPeriod(text) {
+    var t = text.toLowerCase();
+    if (/(\/\s*h(ou)?r\b|per\s+hour|an\s+hour|hourly|\/hr\b|\bph\b)/.test(t)) return 'hour';
+    if (/(\/\s*y(ea)?r\b|per\s+year|per\s+annum|annual|annually|a\s+year|\/yr\b|salary)/.test(t)) return 'year';
+    if (/(per\s+month|monthly|\/\s*mo(nth)?\b)/.test(t)) return 'month';
+    if (/(per\s+week|weekly|\/\s*wk\b)/.test(t)) return 'week';
+    return null;
+  }
+
+  function toAnnual(v, period) {
+    if (period === 'hour') return v * HOURS_PER_YEAR;
+    if (period === 'month') return v * 12;
+    if (period === 'week') return v * 52;
+    return v;
+  }
+
+  // Find pay figures. Returns {min, max, period, snippet, kind, foreignOnly, suspect} or null.
+  function normalizeMoney(text) {
+    // join digits split by stray spaces from HTML ("$8 0 ,000" -> "$80,000")
+    return text.replace(/(\d)\s+(?=\d*\s?,\d{3})/g, '$1').replace(/(\d)\s+,(\d{3})/g, '$1,$2');
+  }
+  var CUR = '(?:CA\\$|C\\$|CAD\\s?\\$?|USD\\s?\\$?|US\\$|\\$)';
+  var NUM = '(\\d{1,3}(?:,\\d{3})+|\\d{1,3}(?: \\d{3})+(?![\\d,])|\\d+(?:\\.\\d{1,2})?)\\s?([kK])?';
+  function isForeign(ctx) {
+    return /\b(US|USD|U\.S\.|United States|American)\b|US\$/.test(ctx) && !/\b(CAD|Canad)/i.test(ctx);
+  }
+  function findCompensation(rawText) {
+    var text = normalizeMoney(rawText);
+    var rangeRe = new RegExp(CUR + '\\s?' + NUM + '\\s*(?:CAD|USD)?\\s*(?:-|–|—|to|and)\\s*' + CUR + '?\\s?' + NUM, 'g');
+    var singleRe = new RegExp(CUR + '\\s?' + NUM, 'g');
+    var m, ranges = [];
+
+    while ((m = rangeRe.exec(text)) !== null) {
+      var a = parseAmount(m[1], m[2]);
+      var b = parseAmount(m[3], m[4] || m[2]);
+      if (a === null || b === null) continue;
+      // context: the sentence/line containing the figure
+      var ls = Math.max(text.lastIndexOf('\n', m.index), text.lastIndexOf('. ', m.index));
+      var le = text.indexOf('\n', m.index + m[0].length);
+      var ctx = text.slice(Math.max(0, ls), le === -1 ? text.length : le);
+      if (/(bonus|budget|revenue|raised|funding|valuation|million|billion|stock)/i.test(ctx) && !/(salary|wage|pay\b|compensation|range|rate)/i.test(ctx)) continue;
+      var period = detectPeriod(ctx);
+      if (!period) period = Math.max(a, b) < 300 ? 'hour' : 'year';
+      var lo = Math.min(a, b), hi = Math.max(a, b);
+      ranges.push({ min: lo, max: hi, period: period, snippet: m[0].trim(), kind: 'range',
+        foreign: isForeign(ctx) || /USD|US\$/.test(m[0]), suspect: lo > 0 && hi / lo > 10 });
+    }
+    if (ranges.length) {
+      var local = ranges.filter(function (r) { return !r.foreign; });
+      var pick = local.length ? local[0] : ranges[0];
+      pick.foreignOnly = !local.length;
+      return pick;
+    }
+
+    while ((m = singleRe.exec(text)) !== null) {
+      var v = parseAmount(m[1], m[2]);
+      if (v === null || v < 10) continue;
+      var ctx2 = text.slice(Math.max(0, m.index - 50), m.index + m[0].length + 50);
+      if (/(bonus|budget|revenue|sales of|portfolio|fund|raised|valuation|stock|million|billion|\bm\b)/i.test(ctx2) && !/(salary|wage|pay\b|compensation|rate)/i.test(ctx2)) continue;
+      var p = detectPeriod(ctx2) || (v < 300 ? 'hour' : 'year');
+      return { min: v, max: v, period: p, snippet: m[0].trim(), kind: 'single', foreignOnly: isForeign(ctx2) || /USD|US\$/.test(m[0]) };
+    }
+    return null;
+  }
+
+  var VACANCY_PATTERNS = [
+    /existing\s+(vacancy|position|role|opening)/i,
+    /(current|active|new|open)\s+vacancy/i,
+    /(current|active)\s+opening/i,
+    /this\s+(is\s+)?an?\s+(new\s+)?vacancy/i,
+    /this\s+is\s+a\s+new(ly created)?\s+(position|role)/i,
+    /job\s+type:\s*new\s+role/i,
+    /(is|this is)\s+(not\s+)?(for\s+)?an?\s+(existing|current|actual)\s+(vacancy|position|role|opening)/i,
+    /vacancy\s+(status|statement)/i,
+    /(future|anticipated)\s+(vacanc|opening|opportunit)/i,
+    /(talent|candidate)\s+(pool|pipeline|bank)/i,
+    /(bank|pool)\s+of\s+(qualified\s+)?(candidates|applicants)/i,
+    /(fill|filling)\s+(a|an)\s+(current|existing)\s+(vacancy|position|role)/i
+  ];
+
+  // An AI-use statement about the hiring process (not job duties or requirements).
+  function findAIDisclosure(text) {
+    var sentences = text.split(/(?<=[.!?])\s+|\n+/);
+    for (var i = 0; i < sentences.length; i++) {
+      var t = sentences[i];
+      if (!/(artificial intelligence|\bA\.?I\.?\b|automated (tools?|systems?|screening))/i.test(t)) continue;
+      if (!/((hiring|recruit(ment|ing)?|selection|application) process|\bin (our )?(hiring|recruit)|to (help |assist |support )?(us )?(screen|assess|select|review)|(screen|assess|review|select|evaluat)\w*( and\/or| and| or|,)? ?(assess\w*|screen\w*)? ?(applicants|applications|candidates|responses|resumes))/i.test(t)) continue;
+      if (/^\W*(experience|hands-on|familiarity|proficien|knowledge|ability|build|develop|design)/i.test(t)) continue;
+      if (/\b(we|our|us)\b|may use|uses|does not use|do not use|don't|is used/i.test(t)) {
+        var negative = /(do not|don't|does not|doesn't|will not|won't|not currently)\s+(currently\s+)?use/i.test(t);
+        return { text: t.trim().slice(0, 240), negative: negative };
+      }
+    }
+    return null;
+  }
+
+  var CDN_EXP_PATTERNS = [
+    /canadian\s+(work\s+|job\s+|industry\s+|market\s+|professional\s+)?experience/i,
+    /experience\s+(working\s+)?in\s+canada/i,
+    /(canada|canadian)[- ]based\s+experience/i,
+    /local\s+(canadian\s+)?(work\s+)?experience/i,
+    /north\s+american\s+(work\s+)?experience/i
+  ];
+
+  function firstMatch(text, patterns) {
+    for (var i = 0; i < patterns.length; i++) {
+      var m = text.match(patterns[i]);
+      if (m) return m[0];
+    }
+    return null;
+  }
+
+  function fmt(n) {
+    return '$' + Math.round(n).toLocaleString('en-CA');
+  }
+
+  /*
+   * opts: { over25: 'yes'|'no'|'unsure', ontario: 'yes'|'no', internalOnly: bool, usesAI: 'yes'|'no'|'unsure' }
+   * returns { applies: bool, reason, checks: [{id, title, status: 'pass'|'fail'|'warn'|'na', detail, fix}] , score }
+   */
+  function check(text, opts) {
+    opts = opts || {};
+    text = String(text || '');
+    var res = { applies: true, reason: null, checks: [] };
+
+    if (opts.internalOnly) {
+      res.applies = false;
+      res.reason = 'Postings open only to existing employees are excluded from these rules.';
+    } else if (opts.ontario === 'no') {
+      res.applies = false;
+      res.reason = 'The rules cover work performed in Ontario. Postings for work outside Ontario are excluded.';
+    } else if (opts.over25 === 'no') {
+      res.applies = false;
+      res.reason = 'The rules apply to employers with more than 25 employees in Ontario on the day the posting is made.';
+    }
+
+    // 1. Compensation
+    var comp = findCompensation(text);
+    if (!comp) {
+      res.checks.push({
+        id: 'pay', title: 'Pay range or expected pay', status: 'fail',
+        detail: 'No pay figure found. Postings must state the expected compensation or a compensation range (unless pay is above $200,000/year).',
+        fix: 'Add a line such as: "Compensation: $62,000 – $78,000 per year."'
+      });
+    } else {
+      var lo = toAnnual(comp.min, comp.period), hi = toAnnual(comp.max, comp.period);
+      var spread = hi - lo;
+      if (comp.foreignOnly) {
+        res.checks.push({ id: 'pay', title: 'Pay range or expected pay', status: 'fail',
+          detail: 'Found "' + comp.snippet + '", but it appears to be a US pay range. No Canadian pay range was found for this Ontario role.',
+          fix: 'Add the Canadian range for this role, e.g. "The Canada salary range for this role is: $X – $Y CAD per year."' });
+      } else if (comp.suspect) {
+        res.checks.push({ id: 'pay', title: 'Pay range or expected pay', status: 'warn',
+          detail: 'Found "' + comp.snippet + '". The two numbers look inconsistent (possible typo), so the range could not be checked.',
+          fix: 'Double-check the figures, e.g. "$110,000 – $130,000 per year."' });
+      } else if (lo > EXEMPT_ABOVE || hi > EXEMPT_ABOVE) {
+        res.checks.push({ id: 'pay', title: 'Pay range or expected pay', status: 'pass',
+          detail: 'Found "' + comp.snippet + '". Pay above $200,000/year is exempt from the disclosure and range rules.', fix: null });
+      } else if (spread > MAX_SPREAD) {
+        var converted = comp.period !== 'year';
+        res.checks.push({ id: 'pay', title: 'Pay range or expected pay', status: converted ? 'warn' : 'fail',
+          detail: 'Found "' + comp.snippet + '" (' + comp.period + 'ly). As an annual range that is ' + fmt(lo) + ' – ' + fmt(hi) +
+            ', a spread of ' + fmt(spread) + '. The range may not exceed $50,000 per year.' +
+            (converted ? ' We converted to annual pay assuming full-time hours (2,080/year). The regulation does not spell out how the cap applies to non-annual pay, so treat this as a risk to review.' : ''),
+          fix: 'Narrow the range so the top is no more than $50,000/year above the bottom, e.g. ' + fmt(lo) + ' – ' + fmt(lo + MAX_SPREAD) + ' per year.' });
+      } else {
+        res.checks.push({ id: 'pay', title: 'Pay range or expected pay', status: 'pass',
+          detail: 'Found "' + comp.snippet + '"' + (comp.kind === 'range' ? ' — annual spread ' + fmt(spread) + ', within the $50,000 limit.' : ' as the expected pay.'),
+          fix: null });
+      }
+    }
+
+    // 2. Vacancy statement
+    var vac = firstMatch(text, VACANCY_PATTERNS);
+    res.checks.push(vac
+      ? { id: 'vacancy', title: 'Existing-vacancy statement', status: 'pass', detail: 'Found: "' + vac + '".', fix: null }
+      : { id: 'vacancy', title: 'Existing-vacancy statement', status: 'fail',
+          detail: 'No statement found saying whether this is an existing vacancy or for building a pool of candidates for future roles.',
+          fix: 'Add: "This posting is for an existing vacancy." (or: "This posting is to build a pool of candidates for future vacancies.")' });
+
+    // 3. AI disclosure
+    var aiHit = findAIDisclosure(text); var ai = aiHit && aiHit.text;
+    if (opts.usesAI === 'yes') {
+      res.checks.push(ai
+        ? { id: 'ai', title: 'AI use disclosure', status: 'pass', detail: 'Found: "' + ai + '".', fix: null }
+        : { id: 'ai', title: 'AI use disclosure', status: 'fail',
+            detail: 'You said AI is used to screen, assess or select applicants, but the posting does not say so.',
+            fix: 'Add: "We use artificial intelligence to help screen, assess or select applicants for this position."' });
+    } else if (opts.usesAI === 'unsure') {
+      res.checks.push({ id: 'ai', title: 'AI use disclosure', status: 'warn',
+        detail: 'If any tool in your hiring process (including ATS ranking, resume filters, or assessment platforms) uses AI to screen, assess or select applicants, the posting must disclose it. Ontario defines AI broadly.' + (ai ? ' Found: "' + ai + '".' : ''),
+        fix: 'Check your ATS and assessment tools. If any use AI, add: "We use artificial intelligence to help screen, assess or select applicants for this position."' });
+    } else {
+      res.checks.push({ id: 'ai', title: 'AI use disclosure', status: 'na',
+        detail: 'Not required when no AI is used to screen, assess or select applicants.', fix: null });
+    }
+
+    // 4. Canadian experience
+    var cdn = firstMatch(text, CDN_EXP_PATTERNS);
+    res.checks.push(cdn
+      ? { id: 'cdnexp', title: 'No "Canadian experience" requirement', status: 'fail',
+          detail: 'Found "' + cdn + '". Postings may not require Canadian experience or an equivalent.',
+          fix: 'Remove the Canadian-experience requirement. Describe the actual skill instead, e.g. "Knowledge of Ontario employment standards."' }
+      : { id: 'cdnexp', title: 'No "Canadian experience" requirement', status: 'pass', detail: 'No Canadian-experience requirement found.', fix: null });
+
+    var scored = res.checks.filter(function (c) { return c.status !== 'na'; });
+    var passed = scored.filter(function (c) { return c.status === 'pass'; }).length;
+    res.score = scored.length ? Math.round((passed / scored.length) * 100) : 100;
+    return res;
+  }
+
+  function addDays(date, days) { var d = new Date(date); d.setDate(d.getDate() + days); return d; }
+  function addYears(date, years) { var d = new Date(date); d.setFullYear(d.getFullYear() + years); return d; }
+
+  // Deadlines for the hiring log
+  function deadlines(lastInterviewDate, postingRemovedDate) {
+    var out = {};
+    if (lastInterviewDate) out.noticeDue = addDays(lastInterviewDate, 45);
+    if (postingRemovedDate) out.keepPostingUntil = addYears(postingRemovedDate, 3);
+    return out;
+  }
+
+  var api = { check: check, findCompensation: findCompensation, findAIDisclosure: findAIDisclosure, deadlines: deadlines, addYears: addYears };
+  if (typeof module !== 'undefined' && module.exports) module.exports = api;
+  else root.PostingCheck = api;
+})(this);
+
+</script>
+<script>
+(function(){
+  var $ = function(id){ return document.getElementById(id); };
+  var LABEL = {pass:'Pass', fail:'Fix', warn:'Review', na:'N/A'};
+  var SAMPLE = "Bookkeeper – Richmond Hill, ON\n\nWe're a growing property management firm looking for a full-time bookkeeper.\n\nSalary: $50,000 to $110,000 depending on experience.\n\nRequirements:\n- 3+ years of Canadian experience in bookkeeping\n- QuickBooks Online\n- Strong attention to detail\n\nApply by sending your resume to careers@example.ca.";
+
+  function esc(s){ return String(s).replace(/[&<>"]/g, function(c){ return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]; }); }
+
+  function track(event){ try{ if(window.plausible) window.plausible(event); }catch(e){} }
+
+  function render(r){
+    var box = $('results');
+    var color = r.score >= 100 ? 'var(--pass)' : r.score >= 60 ? 'var(--warn)' : 'var(--fail)';
+    var bg = r.score >= 100 ? 'var(--pass-bg)' : r.score >= 60 ? 'var(--warn-bg)' : 'var(--fail-bg)';
+    var fails = r.checks.filter(function(c){return c.status==='fail';}).length;
+    var html = '';
+    if(!r.applies){
+      html += '<div class="notapply"><b>These rules may not apply to this posting.</b> ' + esc(r.reason) + ' The results below are shown for reference.</div>';
+    }
+    html += '<div class="score"><div class="ring" style="color:'+color+';background:'+bg+'">'+r.score+'%</div><div><h2 style="margin:0">'+
+      (fails ? fails + ' issue' + (fails>1?'s':'') + ' to fix' : 'Looks compliant') + '</h2><div class="hint">Automated check of the text you pasted. Review before posting.</div></div></div>';
+    var fixes = [];
+    r.checks.forEach(function(c){
+      html += '<div class="check"><div class="pill '+c.status+'">'+LABEL[c.status]+'</div><div><h3>'+esc(c.title)+'</h3><p>'+esc(c.detail)+'</p>';
+      if(c.fix){ html += '<div class="fix"><span>'+esc(c.fix)+'</span><button class="ghost" data-copy="'+esc(c.fix)+'">Copy</button></div>'; fixes.push(c.fix); }
+      html += '</div></div>';
+    });
+    html += '<p class="hint" style="margin-top:14px">Also required (not checkable from text): tell interviewed applicants the outcome within 45 days, and keep records for 3 years — use the calculator below.</p>';
+    box.innerHTML = html;
+    box.style.display = 'block';
+    box.scrollIntoView({behavior:'smooth', block:'start'});
+    box.querySelectorAll('[data-copy]').forEach(function(b){
+      b.addEventListener('click', function(){
+        navigator.clipboard && navigator.clipboard.writeText(b.getAttribute('data-copy'));
+        b.textContent = 'Copied'; setTimeout(function(){ b.textContent='Copy'; }, 1500);
+      });
+    });
+  }
+
+  $('run').addEventListener('click', function(){
+    var text = $('posting').value.trim();
+    if(!text){ $('posting').focus(); return; }
+    var r = PostingCheck.check(text, {
+      over25: $('over25').value, ontario: $('ontario').value,
+      internalOnly: $('audience').value === 'internal', usesAI: $('usesAI').value
+    });
+    render(r);
+    track('Check');
+  });
+  $('sample').addEventListener('click', function(){ $('posting').value = SAMPLE; $('run').click(); });
+
+  function fmtDate(d){ return d.toLocaleDateString('en-CA',{year:'numeric',month:'long',day:'numeric', timeZone:'UTC'}); }
+  function parse(v){ return v ? new Date(v + 'T00:00:00Z') : null; }
+  function updateDeadlines(){
+    var li = parse($('lastInterview').value), rm = parse($('removed').value), ns = parse($('noticeSent').value);
+    var lines = [];
+    if(li){
+      var due = new Date(li); due.setUTCDate(due.getUTCDate()+45);
+      var today = new Date(); today = new Date(Date.UTC(today.getFullYear(), today.getMonth(), today.getDate()));
+      var left = Math.round((due - today)/86400000);
+      lines.push('<b>Decision notice due by:</b> '+fmtDate(due)+(left>=0?' ('+left+' days left)':' <span style="color:var(--fail)">('+(-left)+' days overdue)</span>'));
+    }
+    if(rm){ var k=new Date(rm); k.setUTCFullYear(k.getUTCFullYear()+3); lines.push('<b>Keep the posting and application form until:</b> '+fmtDate(k)); }
+    if(ns){ var k2=new Date(ns); k2.setUTCFullYear(k2.getUTCFullYear()+3); lines.push('<b>Keep the decision notice until:</b> '+fmtDate(k2)); }
+    $('dlOut').innerHTML = lines.length ? lines.join('<br>') : '<span class="hint">Enter any date to see your deadlines.</span>';
+  }
+  ['lastInterview','removed','noticeSent'].forEach(function(id){ $(id).addEventListener('change', updateDeadlines); });
+
+  var form = $('wlForm');
+  if(form.getAttribute('action') === 'WAITLIST_URL'){
+    form.addEventListener('submit', function(e){ e.preventDefault(); form.innerHTML = '<p style="margin:0">Thanks — early access is opening soon.</p>'; });
+  }
+  form.addEventListener('submit', function(){ track('Waitlist'); });
+})();
+</script>
+</body>
+</html>

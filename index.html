@@ -3,8 +3,37 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Ontario Job Posting Checker (2026 Rules) — Free, Private</title>
-<meta name="description" content="Free checker for Ontario's 2026 job posting rules: pay range ($50k cap), existing-vacancy statement, AI disclosure, and the Canadian-experience ban. Runs in your browser — nothing is uploaded.">
+<title>Ontario Job Posting Checker (2026 Rules) | Free, Private</title>
+<meta name="description" content="Free checker for Ontario's 2026 job posting rules: pay range ($50k cap), existing-vacancy statement, AI disclosure, and the Canadian-experience ban. Runs in your browser. Nothing is uploaded.">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline' https://static.cloudflareinsights.com; connect-src 'self' https://cloudflareinsights.com; style-src 'self' 'unsafe-inline'; img-src 'self' data:; base-uri 'self'; form-action 'self'; object-src 'none'">
+<meta name="referrer" content="strict-origin-when-cross-origin">
+<link rel="canonical" href="https://peakteamdev.github.io/ontario-posting-check/">
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
+<meta name="theme-color" content="#0f5c8a">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Ontario Posting Check">
+<meta property="og:title" content="Ontario Job Posting Checker (2026 Rules)">
+<meta property="og:description" content="Paste a job posting and check it against Ontario's 2026 rules: pay range, vacancy statement, AI disclosure and the Canadian-experience ban. Free, and it runs in your browser.">
+<meta property="og:url" content="https://peakteamdev.github.io/ontario-posting-check/">
+<meta property="og:image" content="https://peakteamdev.github.io/ontario-posting-check/og-image.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Ontario Posting Check: check a job posting against Ontario's 2026 rules">
+<meta property="og:locale" content="en_CA">
+<meta name="twitter:card" content="summary_large_image">
+<script type="application/ld+json">
+{"@context":"https://schema.org","@graph":[
+{"@type":"WebApplication","name":"Ontario Posting Check","url":"https://peakteamdev.github.io/ontario-posting-check/","applicationCategory":"BusinessApplication","operatingSystem":"Any (runs in the browser)","inLanguage":"en-CA","isAccessibleForFree":true,"offers":{"@type":"Offer","price":"0","priceCurrency":"CAD"},"description":"Checks a job posting against Ontario's 2026 job posting rules: pay range, existing-vacancy statement, AI disclosure and the Canadian-experience ban."},
+{"@type":"FAQPage","mainEntity":[
+{"@type":"Question","name":"Who do these rules apply to?","acceptedAnswer":{"@type":"Answer","text":"Employers with 25 or more employees in Ontario on the day a job is publicly advertised. They don't apply to general \"help wanted\" signs or recruitment campaigns that don't advertise a specific role, postings open only to current employees, or work performed outside Ontario."}},
+{"@type":"Question","name":"When did the rules start?","acceptedAnswer":{"@type":"Answer","text":"January 1, 2026, under the Working for Workers Four and Five Acts and Ontario Regulation 476/24."}},
+{"@type":"Question","name":"Can I post a single salary instead of a range?","acceptedAnswer":{"@type":"Answer","text":"The rules require \"expected compensation or range of compensation,\" so a single expected figure is generally understood to work. Check with your employment lawyer for your situation."}},
+{"@type":"Question","name":"How does the $50,000 cap work for hourly jobs?","acceptedAnswer":{"@type":"Answer","text":"The regulation states the cap in annual terms. This tool converts hourly ranges assuming full-time hours (2,080 a year) and flags wide ranges as a risk to review rather than a definite violation."}},
+{"@type":"Question","name":"Does my applicant tracking system count as AI?","acceptedAnswer":{"@type":"Answer","text":"Possibly. Ontario uses a broad definition of artificial intelligence. If your ATS ranks, scores, filters or recommends candidates automatically, ask your vendor and consider disclosing."}},
+{"@type":"Question","name":"Is my posting stored?","acceptedAnswer":{"@type":"Answer","text":"No. The checker runs in your browser. Nothing you paste is sent to a server."}}
+]}]}
+</script>
 <style>
   :root{
     --ink:#14212b; --muted:#5b6b78; --line:#dfe5ea; --bg:#f6f8fa; --card:#ffffff;
@@ -57,7 +86,7 @@
   .rule p{margin:0;color:var(--muted);font-size:14px}
   .dl{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:14px;align-items:end}
   .out{margin-top:14px;font-size:15px}
-  .cta{background:linear-gradient(135deg,#0f5c8a,#13456a);color:#fff;border-radius:14px;padding:28px;margin:28px 0}
+  .cta{background:var(--brand-ink);color:#fff;border-radius:14px;padding:28px;margin:28px 0}
   .cta h2{color:#fff}
   .cta p{color:#d7e6f0;margin:0 0 16px}
   .cta ul{margin:0 0 18px;padding-left:20px;color:#e9f2f8}
@@ -68,25 +97,40 @@
   details p{color:var(--muted);margin:10px 0 0}
   footer{color:var(--muted);font-size:13px;padding:30px 0 50px;border-top:1px solid var(--line);margin-top:30px}
   @media(max-width:560px){.check{grid-template-columns:1fr}}
+  h1,h2,h3{text-wrap:balance}
+  .ring,.out,.score{font-variant-numeric:tabular-nums}
+  .privacy svg{flex:none}
+  button,.cta .btn{transition:transform .1s ease-out,background-color .15s ease-out}
+  button:active,.cta .btn:active{transform:scale(.97)}
+  a:focus-visible,button:focus-visible,summary:focus-visible{outline:2px solid var(--brand);outline-offset:2px;border-radius:4px}
+  .cta a:focus-visible{outline-color:#fff}
+  .skip{position:absolute;left:-9999px;top:8px;background:#fff;color:var(--brand-ink);padding:8px 12px;border-radius:8px;z-index:10}
+  .skip:focus{left:12px}
+  .err{display:none;color:var(--fail);font-size:14px;margin:8px 0 0}
+  textarea[aria-invalid=true]{border-color:var(--fail)}
+  footer nav{display:flex;flex-wrap:wrap;gap:16px;margin-bottom:10px}
+  @media(prefers-reduced-motion:reduce){button,.cta .btn{transition:none}button:active,.cta .btn:active{transform:none}}
 </style>
 </head>
 <body>
+<a class="skip" href="#posting">Skip to the checker</a>
 <header class="top"><div class="wrap">
-  <div class="logo"><div class="mark">✓</div>Ontario Posting Check</div>
+  <div class="logo"><div class="mark" aria-hidden="true">✓</div>Ontario Posting Check</div>
   <div class="badge">Updated for Jan 1, 2026 rules</div>
 </div></header>
 
 <main class="wrap">
   <section class="hero">
     <h1>Is your job posting compliant with Ontario's 2026 rules?</h1>
-    <p>Paste a posting and get an instant check against the new Employment Standards Act requirements — pay range, vacancy statement, AI disclosure, and the Canadian-experience ban — with ready-to-paste fixes.</p>
-    <div class="privacy">🔒 Runs entirely in your browser. Your posting is never uploaded or stored.</div>
+    <p>Paste a posting and get an instant check against the new Employment Standards Act requirements: pay range, vacancy statement, AI disclosure and the Canadian-experience ban. Every problem comes with a ready-to-paste fix.</p>
+    <div class="privacy"><svg width="14" height="14" viewBox="0 0 16 16" aria-hidden="true"><rect x="2.5" y="7" width="11" height="8" rx="1.5" fill="currentColor"/><path d="M5 7V5a3 3 0 0 1 6 0v2" fill="none" stroke="currentColor" stroke-width="1.6"/></svg>Runs entirely in your browser. Your posting is never uploaded or stored.</div>
     <p style="margin-top:14px;font-size:15px"><a href="study.html"><b>New study:</b> 3 in 4 Ontario job postings miss at least one 2026 rule →</a></p>
   </section>
 
   <section class="card" id="checker">
     <label class="lbl" for="posting">Paste your job posting</label>
-    <textarea id="posting" placeholder="e.g. Marketing Coordinator — Toronto. Compensation: $62,000 – $78,000 per year. This posting is for an existing vacancy..."></textarea>
+    <textarea id="posting" aria-describedby="postingErr" placeholder="e.g. Marketing Coordinator, Toronto. Compensation: $62,000 – $78,000 per year. This posting is for an existing vacancy..."></textarea>
+    <p class="err" id="postingErr" role="alert">Paste a job posting above first, or try the sample.</p>
     <div class="qs">
       <label class="q"><span>25 or more employees in Ontario?</span>
         <select id="over25"><option value="yes">Yes</option><option value="no">No (fewer than 25)</option><option value="unsure">Not sure</option></select></label>
@@ -126,7 +170,7 @@
       <li>Keeps a 3-year archive of postings and notices, ready for an inspection</li>
     </ul>
     <a class="btn" id="wlLink" href="https://docs.google.com/forms/d/e/1FAIpQLSelNu9hcKi0LkaKsl5aP8ca2514TTPuujgFcMBOWAVQQKnDoQ/viewform" target="_blank" rel="noopener">Join the early-access list</a>
-    <p class="hint" style="color:#cfe0ec;margin-top:10px">Early-access members get founding pricing. No spam.</p>
+    <p class="hint" style="color:#cfe0ec;margin-top:10px">Early-access members get founding pricing. No spam. The sign-up form is a Google Form and opens in a new tab; see the <a href="privacy.html" style="color:#fff">privacy policy</a> for how sign-ups are used.</p>
   </section>
 
   <section>
@@ -134,9 +178,9 @@
     <div class="rules">
       <div class="rule"><b>1. Show the pay</b><p>Publicly advertised postings must include expected compensation or a range. The range can't be wider than $50,000 a year. Jobs paying over $200,000 a year are exempt.</p></div>
       <div class="rule"><b>2. Say if the job is real</b><p>State whether the posting is for an existing vacancy or to build a pool of candidates for future roles.</p></div>
-      <div class="rule"><b>3. Disclose AI screening</b><p>If artificial intelligence is used to screen, assess or select applicants, the posting must say so. Ontario defines AI broadly — many ATS tools count.</p></div>
+      <div class="rule"><b>3. Disclose AI screening</b><p>If artificial intelligence is used to screen, assess or select applicants, the posting must say so. Ontario defines AI broadly, so many ATS tools count.</p></div>
       <div class="rule"><b>4. No "Canadian experience"</b><p>Postings can't require Canadian experience or an equivalent.</p></div>
-      <div class="rule"><b>5. Tell interviewees the outcome</b><p>Within 45 days of an applicant's last interview, tell them whether a hiring decision has been made — in person, in writing, or electronically.</p></div>
+      <div class="rule"><b>5. Tell interviewees the outcome</b><p>Within 45 days of an applicant's last interview, tell them whether a hiring decision has been made. You can tell them in person, in writing or electronically.</p></div>
       <div class="rule"><b>6. Keep records for 3 years</b><p>Keep each posting and application form for 3 years after it comes down, and each decision notice for 3 years after it's sent.</p></div>
     </div>
   </section>
@@ -152,6 +196,7 @@
   </section>
 
   <footer>
+    <nav aria-label="Site"><a href="study.html">Study</a><a href="privacy.html">Privacy</a><a href="terms.html">Terms</a><a href="https://github.com/peakteamDEV/ontario-posting-check/issues" rel="noopener">Contact and feedback</a></nav>
     Ontario Posting Check is an independent tool and is not affiliated with the Government of Ontario. This tool provides general information, not legal advice. Rules summarized from the Employment Standards Act, 2000 as amended and O. Reg. 476/24, effective January 1, 2026.
   </footer>
 </main>
@@ -363,7 +408,7 @@
           fix: 'Narrow the range so the top is no more than $50,000/year above the bottom, e.g. ' + fmt(lo) + ' – ' + fmt(lo + MAX_SPREAD) + ' per year.' });
       } else {
         res.checks.push({ id: 'pay', title: 'Pay range or expected pay', status: 'pass',
-          detail: 'Found "' + comp.snippet + '"' + (comp.kind === 'range' ? ' — annual spread ' + fmt(spread) + ', within the $50,000 limit.' : ' as the expected pay.'),
+          detail: 'Found "' + comp.snippet + '"' + (comp.kind === 'range' ? ': annual spread ' + fmt(spread) + ', within the $50,000 limit.' : ' as the expected pay.'),
           fix: null });
       }
     }
@@ -432,7 +477,7 @@
 
   function esc(s){ return String(s).replace(/[&<>"]/g, function(c){ return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]; }); }
 
-  function track(event){ try{ if(window.plausible) window.plausible(event); }catch(e){} }
+  var reduceMotion = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
 
   function render(r){
     var box = $('results');
@@ -454,28 +499,30 @@
       if(c.fix){ html += '<div class="fix"><span>'+esc(c.fix)+'</span><button class="ghost" data-copy="'+esc(c.fix)+'">Copy</button></div>'; fixes.push(c.fix); }
       html += '</div></div>';
     });
-    html += '<p class="hint" style="margin-top:14px">Also required (not checkable from text): tell interviewed applicants the outcome within 45 days, and keep records for 3 years — use the calculator below.</p>';
+    html += '<p class="hint" style="margin-top:14px">Also required (not checkable from text): tell interviewed applicants the outcome within 45 days, and keep records for 3 years. The <a href="#deadlines">deadline calculator</a> below works out the dates.</p>';
     box.innerHTML = html;
     box.style.display = 'block';
-    box.scrollIntoView({behavior:'smooth', block:'start'});
+    box.scrollIntoView({behavior: reduceMotion ? 'auto' : 'smooth', block:'start'});
     box.querySelectorAll('[data-copy]').forEach(function(b){
       b.addEventListener('click', function(){
-        navigator.clipboard && navigator.clipboard.writeText(b.getAttribute('data-copy'));
-        b.textContent = 'Copied'; setTimeout(function(){ b.textContent='Copy'; }, 1500);
+        function done(msg){ b.textContent = msg; setTimeout(function(){ b.textContent='Copy'; }, 1500); }
+        if(!navigator.clipboard){ done('Select and copy'); return; }
+        navigator.clipboard.writeText(b.getAttribute('data-copy')).then(function(){ done('Copied'); }, function(){ done('Select and copy'); });
       });
     });
   }
 
   $('run').addEventListener('click', function(){
     var text = $('posting').value.trim();
-    if(!text){ $('posting').focus(); return; }
+    if(!text){ $('postingErr').style.display = 'block'; $('posting').setAttribute('aria-invalid','true'); $('posting').focus(); return; }
+    $('postingErr').style.display = 'none'; $('posting').removeAttribute('aria-invalid');
     var r = PostingCheck.check(text, {
       over25: $('over25').value, ontario: $('ontario').value,
       internalOnly: $('audience').value === 'internal', usesAI: $('usesAI').value
     });
     render(r);
-    track('Check');
   });
+  $('posting').addEventListener('input', function(){ if(this.value.trim()){ $('postingErr').style.display = 'none'; this.removeAttribute('aria-invalid'); } });
   $('sample').addEventListener('click', function(){ $('posting').value = SAMPLE; $('run').click(); });
 
   function fmtDate(d){ return d.toLocaleDateString('en-CA',{year:'numeric',month:'long',day:'numeric', timeZone:'UTC'}); }
@@ -494,8 +541,6 @@
     $('dlOut').innerHTML = lines.length ? lines.join('<br>') : '<span class="hint">Enter any date to see your deadlines.</span>';
   }
   ['lastInterview','removed','noticeSent'].forEach(function(id){ $(id).addEventListener('change', updateDeadlines); });
-
-  $('wlLink').addEventListener('click', function(){ track('Waitlist'); });
 })();
 </script>
 <!-- Cloudflare Web Analytics --><script type='module' src='https://static.cloudflareinsights.com/beacon.min.js' data-cf-beacon='{"token": "979fa70d4b6a464596e07683f4fe86a1"}'></script><!-- End Cloudflare Web Analytics -->

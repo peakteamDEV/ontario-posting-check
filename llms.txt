@@ -1,0 +1,17 @@
+# Ontario Posting Check
+
+> Free tool that checks a job posting against Ontario's job posting rules that took effect January 1, 2026 (Employment Standards Act, 2000 as amended by the Working for Workers Four and Five Acts; O. Reg. 476/24). It runs in the browser; nothing pasted is uploaded. General information, not legal advice.
+
+The rules it checks, for employers with 25 or more employees in Ontario and publicly advertised postings:
+- Expected pay or a pay range, no wider than $50,000 a year (roles over $200,000 a year are exempt)
+- A statement of whether the posting is for an existing vacancy
+- A disclosure if artificial intelligence is used to screen, assess or select applicants
+- No requirement for "Canadian experience"
+
+Employers must also tell interviewed applicants the outcome within 45 days of their last interview and keep postings, application forms and those notices for 3 years.
+
+## Pages
+- [Posting checker](https://peakteamdev.github.io/ontario-posting-check/): paste a posting, get pass/fail results and ready-to-paste fixes, plus a 45-day and 3-year deadline calculator
+- [Study: 3 in 4 Ontario job postings miss at least one of the new 2026 rules](https://peakteamdev.github.io/ontario-posting-check/study.html): 339 public postings from 23 employers, collected December 2, 2026; 71.1% had no existing-vacancy statement and 25.7% met every rule checkable from the posting
+- [Privacy policy](https://peakteamdev.github.io/ontario-posting-check/privacy.html)
+- [Terms of use](https://peakteamdev.github.io/ontario-posting-check/terms.html)

@@ -61,8 +61,8 @@
   .cta h2{color:#fff}
   .cta p{color:#d7e6f0;margin:0 0 16px}
   .cta ul{margin:0 0 18px;padding-left:20px;color:#e9f2f8}
-  .cta .row input{flex:1;min-width:220px;border:0}
-  .cta button{background:#fff;color:var(--brand-ink)}
+  .cta .btn{display:inline-block;background:#fff;color:var(--brand-ink);font-weight:600;padding:12px 20px;border-radius:10px;text-decoration:none}
+  .cta .btn:hover{background:#e9f2f8}
   details{background:#fff;border:1px solid var(--line);border-radius:10px;padding:14px 16px;margin:10px 0}
   summary{font-weight:600;cursor:pointer}
   details p{color:var(--muted);margin:10px 0 0}
@@ -88,8 +88,8 @@
     <label class="lbl" for="posting">Paste your job posting</label>
     <textarea id="posting" placeholder="e.g. Marketing Coordinator — Toronto. Compensation: $62,000 – $78,000 per year. This posting is for an existing vacancy..."></textarea>
     <div class="qs">
-      <label class="q"><span>More than 25 employees in Ontario?</span>
-        <select id="over25"><option value="yes">Yes</option><option value="no">No (25 or fewer)</option><option value="unsure">Not sure</option></select></label>
+      <label class="q"><span>25 or more employees in Ontario?</span>
+        <select id="over25"><option value="yes">Yes</option><option value="no">No (fewer than 25)</option><option value="unsure">Not sure</option></select></label>
       <label class="q"><span>Is the work in Ontario?</span>
         <select id="ontario"><option value="yes">Yes</option><option value="no">No</option></select></label>
       <label class="q"><span>Who can apply?</span>
@@ -125,10 +125,7 @@
       <li>Reminds you before each 45-day applicant notice is due</li>
       <li>Keeps a 3-year archive of postings and notices, ready for an inspection</li>
     </ul>
-    <form class="row" id="wlForm" action="WAITLIST_URL" method="get" target="_blank">
-      <input type="email" name="email" placeholder="you@company.ca" required aria-label="Work email">
-      <button type="submit">Join the early-access list</button>
-    </form>
+    <a class="btn" id="wlLink" href="https://docs.google.com/forms/d/e/1FAIpQLSelNu9hcKi0LkaKsl5aP8ca2514TTPuujgFcMBOWAVQQKnDoQ/viewform" target="_blank" rel="noopener">Join the early-access list</a>
     <p class="hint" style="color:#cfe0ec;margin-top:10px">Early-access members get founding pricing. No spam.</p>
   </section>
 
@@ -146,7 +143,7 @@
 
   <section style="margin-top:28px">
     <h2>FAQ</h2>
-    <details><summary>Who do these rules apply to?</summary><p>Employers with more than 25 employees in Ontario on the day a job is publicly advertised. They don't apply to general "help wanted" signs or recruitment campaigns that don't advertise a specific role, postings open only to current employees, or work performed outside Ontario.</p></details>
+    <details><summary>Who do these rules apply to?</summary><p>Employers with 25 or more employees in Ontario on the day a job is publicly advertised. They don't apply to general "help wanted" signs or recruitment campaigns that don't advertise a specific role, postings open only to current employees, or work performed outside Ontario.</p></details>
     <details><summary>When did the rules start?</summary><p>January 1, 2026, under the Working for Workers Four and Five Acts and Ontario Regulation 476/24.</p></details>
     <details><summary>Can I post a single salary instead of a range?</summary><p>The rules require "expected compensation or range of compensation," so a single expected figure is generally understood to work. Check with your employment lawyer for your situation.</p></details>
     <details><summary>How does the $50,000 cap work for hourly jobs?</summary><p>The regulation states the cap in annual terms. This tool converts hourly ranges assuming full-time hours (2,080 a year) and flags wide ranges as a risk to review rather than a definite violation.</p></details>
@@ -183,9 +180,10 @@
   function detectPeriod(text) {
     var t = text.toLowerCase();
     if (/(\/\s*h(ou)?r\b|per\s+hour|an\s+hour|hourly|\/hr\b|\bph\b)/.test(t)) return 'hour';
+    // month and week before year: "Salary: $4,000 per month" is monthly, not annual
+    if (/(per\s+month|a\s+month|monthly|\/\s*mo(nth)?\b)/.test(t)) return 'month';
+    if (/(per\s+week|a\s+week|weekly|\/\s*wk\b)/.test(t)) return 'week';
     if (/(\/\s*y(ea)?r\b|per\s+year|per\s+annum|annual|annually|a\s+year|\/yr\b|salary)/.test(t)) return 'year';
-    if (/(per\s+month|monthly|\/\s*mo(nth)?\b)/.test(t)) return 'month';
-    if (/(per\s+week|weekly|\/\s*wk\b)/.test(t)) return 'week';
     return null;
   }
 
@@ -213,7 +211,9 @@
     var m, ranges = [];
 
     while ((m = rangeRe.exec(text)) !== null) {
-      var a = parseAmount(m[1], m[2]);
+      // "$60–80K": the K on the second figure applies to a bare first figure too
+      var aK = m[2] || (m[4] && !/[, ]/.test(m[1]) && parseFloat(m[1]) < 1000);
+      var a = parseAmount(m[1], aK);
       var b = parseAmount(m[3], m[4] || m[2]);
       if (a === null || b === null) continue;
       // context: the sentence/line containing the figure
@@ -254,10 +254,15 @@
     /job\s+type:\s*new\s+role/i,
     /(is|this is)\s+(not\s+)?(for\s+)?an?\s+(existing|current|actual)\s+(vacancy|position|role|opening)/i,
     /vacancy\s+(status|statement)/i,
-    /(future|anticipated)\s+(vacanc|opening|opportunit)/i,
-    /(talent|candidate)\s+(pool|pipeline|bank)/i,
+    // pool-building statements. Kept narrow: "future opportunities" or "talent pipeline" alone
+    // also appear in perks and boilerplate ("career growth and future opportunities").
+    /(future|anticipated|upcoming)\s+vacanc/i,
+    /(posting|position|role|requisition|opportunity)\s+is\s+(not\s+)?(for|to)\s+[^.\n]{0,40}(future|anticipated|upcoming)\s+(openings|roles|positions|opportunities|needs)/i,
+    /(build|create|grow|establish|develop)\w*\s+(a|an|our)\s+(talent|candidate|applicant)\s+(pool|pipeline|bank)/i,
     /(bank|pool)\s+of\s+(qualified\s+)?(candidates|applicants)/i,
-    /(fill|filling)\s+(a|an)\s+(current|existing)\s+(vacancy|position|role)/i
+    /(fill|filling)\s+(a|an)\s+(current|existing)\s+(vacancy|position|role)/i,
+    // a backfill replaces someone who left: an existing vacancy. Needs a job noun, so "data backfills" doesn't count.
+    /\bbackfill\s+(position|role|opening|vacancy|hire)\b|\b(role|position|opening)\s+is\s+a\s+backfill\b/i
   ];
 
   // An AI-use statement about the hiring process (not job duties or requirements).
@@ -283,6 +288,17 @@
     /local\s+(canadian\s+)?(work\s+)?experience/i,
     /north\s+american\s+(work\s+)?experience/i
   ];
+
+  // A Canadian-experience requirement, skipping sentences that say it is NOT required.
+  var CDN_NEGATION = /\b(not|never)\s+(be\s+)?(required|necessary|needed|a\s+requirement|mandatory)|\bno\s+(prior\s+)?(canadian|local|north\s+american)\b|\bnot\s+require|\bdo(es)?\s*n[o']t\s+(need|require)|\bwithout\s+(prior\s+)?(canadian|local|north\s+american)|\bregardless\s+of\b|\bisn't\s+(required|necessary|needed)/i;
+  function findCdnExp(text) {
+    var sentences = text.split(/(?<=[.!?;])\s+|\n+/);
+    for (var i = 0; i < sentences.length; i++) {
+      var hit = firstMatch(sentences[i], CDN_EXP_PATTERNS);
+      if (hit && !CDN_NEGATION.test(sentences[i])) return hit;
+    }
+    return null;
+  }
 
   function firstMatch(text, patterns) {
     for (var i = 0; i < patterns.length; i++) {
@@ -313,7 +329,7 @@
       res.reason = 'The rules cover work performed in Ontario. Postings for work outside Ontario are excluded.';
     } else if (opts.over25 === 'no') {
       res.applies = false;
-      res.reason = 'The rules apply to employers with more than 25 employees in Ontario on the day the posting is made.';
+      res.reason = 'The rules apply to employers with 25 or more employees in Ontario on the day the posting is made.';
     }
 
     // 1. Compensation
@@ -378,7 +394,7 @@
     }
 
     // 4. Canadian experience
-    var cdn = firstMatch(text, CDN_EXP_PATTERNS);
+    var cdn = findCdnExp(text);
     res.checks.push(cdn
       ? { id: 'cdnexp', title: 'No "Canadian experience" requirement', status: 'fail',
           detail: 'Found "' + cdn + '". Postings may not require Canadian experience or an equivalent.',
@@ -423,12 +439,15 @@
     var color = r.score >= 100 ? 'var(--pass)' : r.score >= 60 ? 'var(--warn)' : 'var(--fail)';
     var bg = r.score >= 100 ? 'var(--pass-bg)' : r.score >= 60 ? 'var(--warn-bg)' : 'var(--fail-bg)';
     var fails = r.checks.filter(function(c){return c.status==='fail';}).length;
+    var warns = r.checks.filter(function(c){return c.status==='warn';}).length;
+    var heading = fails ? fails + ' issue' + (fails>1?'s':'') + ' to fix' + (warns ? ', ' + warns + ' to review' : '')
+      : warns ? warns + ' item' + (warns>1?'s':'') + ' to review' : 'Looks compliant';
     var html = '';
     if(!r.applies){
       html += '<div class="notapply"><b>These rules may not apply to this posting.</b> ' + esc(r.reason) + ' The results below are shown for reference.</div>';
     }
     html += '<div class="score"><div class="ring" style="color:'+color+';background:'+bg+'">'+r.score+'%</div><div><h2 style="margin:0">'+
-      (fails ? fails + ' issue' + (fails>1?'s':'') + ' to fix' : 'Looks compliant') + '</h2><div class="hint">Automated check of the text you pasted. Review before posting.</div></div></div>';
+      heading + '</h2><div class="hint">Automated check of the text you pasted. Review before posting.</div></div></div>';
     var fixes = [];
     r.checks.forEach(function(c){
       html += '<div class="check"><div class="pill '+c.status+'">'+LABEL[c.status]+'</div><div><h3>'+esc(c.title)+'</h3><p>'+esc(c.detail)+'</p>';
@@ -476,11 +495,7 @@
   }
   ['lastInterview','removed','noticeSent'].forEach(function(id){ $(id).addEventListener('change', updateDeadlines); });
 
-  var form = $('wlForm');
-  if(form.getAttribute('action') === 'WAITLIST_URL'){
-    form.addEventListener('submit', function(e){ e.preventDefault(); form.innerHTML = '<p style="margin:0">Thanks — early access is opening soon.</p>'; });
-  }
-  form.addEventListener('submit', function(){ track('Waitlist'); });
+  $('wlLink').addEventListener('click', function(){ track('Waitlist'); });
 })();
 </script>
 </body>
